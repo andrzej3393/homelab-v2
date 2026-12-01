@@ -22,7 +22,7 @@ spec:
       retries: 5
   values:
     clusterName: homelab
-    isSmallCluster: true
+    isSmallCluster: false
     globalConfig:
       signing_key: "${SIGNING_KEY}"
       account_id: "${ACCOUNT_ID}"
@@ -40,9 +40,12 @@ spec:
     enablePlatformPlaybooks: true
     runner:
       sendAdditionalTelemetry: false
+      resources:
+        requests:
+          memory: 1Gi
+        limits:
+          memory: 2Gi
     rsa:
       private: "${RSA_PRIVATE}"
       public: "${RSA_PUBLIC}"
-    grafanaRenderer:
-      enableContainer: true
     enableServiceMonitors: true
