@@ -14,6 +14,7 @@ spec:
         name: external-dns
         namespace: flux-system
   values:
+    policy: upsert-only
     provider:
       name: cloudflare
     domainFilters: ["${CLOUDFLARE_ZONE}"]
